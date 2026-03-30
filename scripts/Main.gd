@@ -10,8 +10,8 @@ var mode_label: Label
 func _ready() -> void:
 	world = $World
 	queen = $Queen
-	hud   = $HUD
-	mode_label = $ModeLabel
+	hud = $HUD
+	mode_label = $HUD/ModeLabel
 
 	queen.world = world
 	hud.set_queen(queen)
@@ -24,7 +24,8 @@ func _ready() -> void:
 	var cy = GameState.MAP_H / 2 * GameState.TILE_SIZE + GameState.TILE_SIZE * 0.5
 	queen.global_position = Vector2(cx, cy)
 
-	mode_label.visible = false
+	if mode_label:
+		mode_label.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	# Keyboard shortcuts
@@ -55,7 +56,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _handle_left_click(screen_pos: Vector2) -> void:
 	var world_pos = _screen_to_world(screen_pos)
-	var tile = world.world_to_map(world_pos)
+	var tile = world.local_to_map(world_pos)
 	var tx = int(tile.x)
 	var ty = int(tile.y)
 
@@ -76,11 +77,6 @@ func _handle_left_click(screen_pos: Vector2) -> void:
 		return
 
 	# Check if clicking the queen
-	var queen_screen = $GameCamera.unproject_position(queen.global_position)
-	# unproject doesn't exist on Camera2D; use get_viewport transform instead
-	var cam: Camera2D = $GameCamera
-	var queen_screen2 = cam.get_screen_center_position() - cam.global_position + queen.global_position
-	# Simpler: just compare world positions
 	if world_pos.distance_to(queen.global_position) < 20.0:
 		queen.select()
 		return
@@ -93,7 +89,7 @@ func _handle_right_click(screen_pos: Vector2) -> void:
 	if not queen.is_selected:
 		return
 	var world_pos = _screen_to_world(screen_pos)
-	var tile = world.world_to_map(world_pos)
+	var tile = world.local_to_map(world_pos)
 	if GameState.can_walk(int(tile.x), int(tile.y)):
 		queen.order_move(world_pos)
 		_cancel_ability()
@@ -103,22 +99,22 @@ func _update_ghost(screen_pos: Vector2) -> void:
 		world.clear_ghost()
 		return
 	var world_pos = _screen_to_world(screen_pos)
-	var tile = world.world_to_map(world_pos)
+	var tile = world.local_to_map(world_pos)
 	world.set_ghost(Vector2i(int(tile.x), int(tile.y)), active_ability)
 
 func _screen_to_world(screen_pos: Vector2) -> Vector2:
 	var cam: Camera2D = $GameCamera
 	return screen_pos + cam.global_position - get_viewport_rect().size * 0.5
 
-func _toggle_ability(name: String) -> void:
-	if active_ability == name:
+func _toggle_ability(ability_name: String) -> void:
+	if active_ability == ability_name:
 		_cancel_ability()
 	else:
-		_set_ability(name)
+		_set_ability(ability_name)
 
-func _set_ability(name: String) -> void:
-	active_ability = name
-	hud.set_active_ability(name)
+func _set_ability(ability_name: String) -> void:
+	active_ability = ability_name
+	hud.set_active_ability(ability_name)
 	_update_mode_label()
 
 func _cancel_ability() -> void:
@@ -127,8 +123,8 @@ func _cancel_ability() -> void:
 	world.clear_ghost()
 	_update_mode_label()
 
-func _on_ability_selected(name: String) -> void:
-	active_ability = name
+func _on_ability_selected(ability_name: String) -> void:
+	active_ability = ability_name
 	_update_mode_label()
 
 func _on_ability_cancelled() -> void:
@@ -137,6 +133,8 @@ func _on_ability_cancelled() -> void:
 	_update_mode_label()
 
 func _update_mode_label() -> void:
+	if not mode_label:
+		return
 	if active_ability == "dig":
 		mode_label.text = "⛏  DIG MODE — Left-click a rock tile"
 		mode_label.visible = true
@@ -150,6 +148,8 @@ func _update_mode_label() -> void:
 var _toast_timer: SceneTreeTimer = null
 func _show_toast(msg: String) -> void:
 	var toast: Label = $ToastLabel
+	if not toast:
+		return
 	toast.text = msg
 	toast.visible = true
 	if _toast_timer:

@@ -1,41 +1,49 @@
-[gd_scene load_steps=9 format=3 uid="uid://main001"]
+[gd_scene format=3 uid="uid://main001"]
 
-[ext_resource type="Script" path="res://scripts/Main.gd" id="1"]
-[ext_resource type="Script" path="res://scripts/GameCamera.gd" id="2"]
-[ext_resource type="Script" path="res://scripts/World.gd" id="3"]
-[ext_resource type="Script" path="res://scripts/Queen.gd" id="4"]
-[ext_resource type="Script" path="res://scripts/Buildings.gd" id="5"]
-[ext_resource type="Script" path="res://scripts/HUD.gd" id="6"]
+[ext_resource type="Script" uid="uid://tfi4t4m1yb1v" path="res://scripts/Main.gd" id="1"]
+[ext_resource type="Script" uid="uid://br420uwbkmhd0" path="res://scripts/GameCamera.gd" id="2"]
+[ext_resource type="Script" uid="uid://wr80o0aibxm3" path="res://scripts/World.gd" id="3"]
+[ext_resource type="Texture2D" uid="uid://gm7xbv240m7t" path="res://assets/tiles_atlas.png" id="3_nxtc6"]
+[ext_resource type="Script" uid="uid://8dxpurtips6j" path="res://scripts/Queen.gd" id="4"]
+[ext_resource type="Script" uid="uid://cdkkgbpayrnu" path="res://scripts/Buildings.gd" id="5"]
+[ext_resource type="Script" uid="uid://euldiw70tc6c" path="res://scripts/HUD.gd" id="6"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_jlsqs"]
+texture = ExtResource("3_nxtc6")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
 
 [sub_resource type="TileSet" id="TileSet_1"]
 tile_size = Vector2i(32, 32)
+sources/0 = SubResource("TileSetAtlasSource_jlsqs")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1"]
-radius = 10.0
 
-[node name="Main" type="Node2D"]
+[node name="Main" type="Node2D" unique_id=701032185]
 script = ExtResource("1")
 
-[node name="GameCamera" type="Camera2D" parent="."]
+[node name="GameCamera" type="Camera2D" parent="." unique_id=1488707243]
 script = ExtResource("2")
 
-[node name="World" type="TileMapLayer" parent="."]
+[node name="World" type="TileMapLayer" parent="." unique_id=456208648]
 tile_set = SubResource("TileSet_1")
 script = ExtResource("3")
 
-[node name="Buildings" type="Node2D" parent="."]
+[node name="Buildings" type="Node2D" parent="." unique_id=2045710415]
 script = ExtResource("5")
 
-[node name="Queen" type="CharacterBody2D" parent="."]
+[node name="Queen" type="CharacterBody2D" parent="." unique_id=500340674]
 script = ExtResource("4")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Queen"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Queen" unique_id=1599353305]
 shape = SubResource("CircleShape2D_1")
 
-[node name="HUD" type="CanvasLayer" parent="."]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1397245387]
 script = ExtResource("6")
 
-[node name="Panel" type="Panel" parent="HUD"]
+[node name="Panel" type="Panel" parent="HUD" unique_id=1668197316]
 visible = false
 anchors_preset = 12
 anchor_top = 1.0
@@ -43,101 +51,116 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_top = -120.0
 grow_vertical = 0
-theme_override_styles/panel = null
 
-[node name="HBox" type="HBoxContainer" parent="HUD/Panel"]
-anchors_preset = 15
+[node name="HBox" type="HBoxContainer" parent="HUD/Panel" unique_id=2003157190]
+layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 theme_override_constants/separation = 20
 
-[node name="Left" type="VBoxContainer" parent="HUD/Panel/HBox"]
+[node name="Left" type="VBoxContainer" parent="HUD/Panel/HBox" unique_id=1166643227]
 custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 6
 
-[node name="HealthRow" type="HBoxContainer" parent="HUD/Panel/HBox/Left"]
-[node name="Label" type="Label" parent="HUD/Panel/HBox/Left/HealthRow"]
+[node name="HealthRow" type="HBoxContainer" parent="HUD/Panel/HBox/Left" unique_id=739693624]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Panel/HBox/Left/HealthRow" unique_id=369004121]
 custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.627, 0.471, 0.188, 1)
+theme_override_font_sizes/font_size = 10
 text = "HEALTH"
-theme_override_colors/font_color = Color(0.627, 0.471, 0.188, 1)
-theme_override_font_sizes/font_size = 10
 
-[node name="Bar" type="ProgressBar" parent="HUD/Panel/HBox/Left/HealthRow"]
+[node name="Bar" type="ProgressBar" parent="HUD/Panel/HBox/Left/HealthRow" unique_id=1089476762]
+layout_mode = 2
 size_flags_horizontal = 3
-max_value = 100.0
 value = 100.0
 show_percentage = false
 
-[node name="Val" type="Label" parent="HUD/Panel/HBox/Left/HealthRow"]
+[node name="Val" type="Label" parent="HUD/Panel/HBox/Left/HealthRow" unique_id=975763691]
 custom_minimum_size = Vector2(36, 0)
-text = "100"
-horizontal_alignment = 2
+layout_mode = 2
 theme_override_colors/font_color = Color(0.831, 0.643, 0.298, 1)
 theme_override_font_sizes/font_size = 11
+text = "100"
+horizontal_alignment = 2
 
-[node name="EnergyRow" type="HBoxContainer" parent="HUD/Panel/HBox/Left"]
-[node name="Label" type="Label" parent="HUD/Panel/HBox/Left/EnergyRow"]
+[node name="EnergyRow" type="HBoxContainer" parent="HUD/Panel/HBox/Left" unique_id=132845302]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Panel/HBox/Left/EnergyRow" unique_id=2109405650]
 custom_minimum_size = Vector2(80, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.627, 0.471, 0.188, 1)
+theme_override_font_sizes/font_size = 10
 text = "ENERGY"
-theme_override_colors/font_color = Color(0.627, 0.471, 0.188, 1)
-theme_override_font_sizes/font_size = 10
 
-[node name="Bar" type="ProgressBar" parent="HUD/Panel/HBox/Left/EnergyRow"]
+[node name="Bar" type="ProgressBar" parent="HUD/Panel/HBox/Left/EnergyRow" unique_id=1756144047]
+layout_mode = 2
 size_flags_horizontal = 3
-max_value = 100.0
 value = 100.0
 show_percentage = false
 
-[node name="Val" type="Label" parent="HUD/Panel/HBox/Left/EnergyRow"]
+[node name="Val" type="Label" parent="HUD/Panel/HBox/Left/EnergyRow" unique_id=1351695949]
 custom_minimum_size = Vector2(36, 0)
-text = "100"
-horizontal_alignment = 2
+layout_mode = 2
 theme_override_colors/font_color = Color(0.831, 0.643, 0.298, 1)
 theme_override_font_sizes/font_size = 11
+text = "100"
+horizontal_alignment = 2
 
-[node name="FoodRow" type="HBoxContainer" parent="HUD/Panel/HBox/Left"]
-[node name="Label" type="Label" parent="HUD/Panel/HBox/Left/FoodRow"]
+[node name="FoodRow" type="HBoxContainer" parent="HUD/Panel/HBox/Left" unique_id=623134185]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/Panel/HBox/Left/FoodRow" unique_id=1962160454]
 custom_minimum_size = Vector2(80, 0)
-text = "FOOD"
+layout_mode = 2
 theme_override_colors/font_color = Color(0.627, 0.471, 0.188, 1)
 theme_override_font_sizes/font_size = 10
+text = "FOOD"
 
-[node name="Val" type="Label" parent="HUD/Panel/HBox/Left/FoodRow"]
-text = "40"
+[node name="Val" type="Label" parent="HUD/Panel/HBox/Left/FoodRow" unique_id=2070686326]
+layout_mode = 2
 theme_override_colors/font_color = Color(0.91, 0.753, 0.314, 1)
 theme_override_font_sizes/font_size = 16
+text = "40"
 
-[node name="VSep" type="VSeparator" parent="HUD/Panel/HBox"]
+[node name="VSep" type="VSeparator" parent="HUD/Panel/HBox" unique_id=1833154798]
+layout_mode = 2
 
-[node name="Right" type="HBoxContainer" parent="HUD/Panel/HBox"]
+[node name="Right" type="HBoxContainer" parent="HUD/Panel/HBox" unique_id=1821164070]
+layout_mode = 2
 size_flags_vertical = 4
 theme_override_constants/separation = 12
 
-[node name="DigBtn" type="Button" parent="HUD/Panel/HBox/Right"]
+[node name="DigBtn" type="Button" parent="HUD/Panel/HBox/Right" unique_id=376570430]
 custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+toggle_mode = true
 text = "⛏
 DIG
 20⚡"
-toggle_mode = true
-script = null
 
-[node name="FarmBtn" type="Button" parent="HUD/Panel/HBox/Right"]
+[node name="FarmBtn" type="Button" parent="HUD/Panel/HBox/Right" unique_id=2075063326]
 custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+toggle_mode = true
 text = "🌾
 FARM
 20🍖"
-toggle_mode = true
-script = null
 
-[node name="HunterBtn" type="Button" parent="HUD/Panel/HBox/Right"]
+[node name="HunterBtn" type="Button" parent="HUD/Panel/HBox/Right" unique_id=894509975]
 custom_minimum_size = Vector2(80, 80)
+layout_mode = 2
+disabled = true
 text = "🔬
 HUNTER
 soon"
-disabled = true
 
-[node name="ModeLabel" type="Label" parent="HUD"]
+[node name="ModeLabel" type="Label" parent="HUD" unique_id=501410101]
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
@@ -145,11 +168,11 @@ offset_left = -200.0
 offset_top = 10.0
 offset_right = 200.0
 offset_bottom = 35.0
-horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.91, 0.753, 0.314, 1)
 theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
 
-[node name="ToastLabel" type="Label" parent="HUD"]
+[node name="ToastLabel" type="Label" parent="HUD" unique_id=783746003]
 visible = false
 anchors_preset = 5
 anchor_left = 0.5
@@ -158,8 +181,8 @@ offset_left = -200.0
 offset_top = 50.0
 offset_right = 200.0
 offset_bottom = 75.0
-horizontal_alignment = 1
 theme_override_colors/font_color = Color(0.831, 0.643, 0.298, 1)
+horizontal_alignment = 1
 
 [connection signal="pressed" from="HUD/Panel/HBox/Right/DigBtn" to="HUD" method="_on_dig_btn_pressed"]
 [connection signal="pressed" from="HUD/Panel/HBox/Right/FarmBtn" to="HUD" method="_on_farm_btn_pressed"]
