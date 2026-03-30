@@ -51,10 +51,10 @@ func get_world_path(from_world: Vector2, to_world: Vector2) -> PackedVector2Arra
 	if not GameState.can_walk(to_tile.x, to_tile.y):
 		return PackedVector2Array()
 	var tile_path = astar.get_point_path(from_tile, to_tile)
-	# Convert tile centers to world positions
+	# tile_path is already in world coordinates from astar
 	var world_path = PackedVector2Array()
 	for tp in tile_path:
-		world_path.append(map_to_local(Vector2i(tp.x / GameState.TILE_SIZE, tp.y / GameState.TILE_SIZE)) + Vector2(GameState.TILE_SIZE * 0.5, GameState.TILE_SIZE * 0.5))
+		world_path.append(tp + Vector2(GameState.TILE_SIZE * 0.5, GameState.TILE_SIZE * 0.5))
 	return world_path
 
 func get_adjacent_walkable_world(tx: int, ty: int) -> Vector2:
