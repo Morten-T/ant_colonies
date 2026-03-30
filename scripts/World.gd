@@ -45,9 +45,9 @@ func _on_tile_changed(tx: int, ty: int, new_type: int) -> void:
 	set_cell(Vector2i(tx, ty), 0, ATLAS_COORDS[new_type])
 	astar.set_point_solid(Vector2i(tx, ty), not GameState.can_walk(tx, ty))
 
-func get_walkable_path(from_world: Vector2, to_world: Vector2) -> PackedVector2Array:
-	var from_tile = world_to_map(from_world)
-	var to_tile = world_to_map(to_world)
+func get_world_path(from_world: Vector2, to_world: Vector2) -> PackedVector2Array:
+	var from_tile = local_to_map(from_world)
+	var to_tile = local_to_map(to_world)
 	if not GameState.can_walk(to_tile.x, to_tile.y):
 		return PackedVector2Array()
 	var tile_path = astar.get_point_path(from_tile, to_tile)

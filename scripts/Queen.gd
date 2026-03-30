@@ -7,12 +7,12 @@ signal deselected
 const SPEED: float = 120.0
 const DIG_COST_ENERGY: float = 20.0
 const FARM_COST_FOOD: float = 20.0
-const ENERGY_REGEN_RATE: float = 2.0  # per second
+const ENERGY_REGEN_RATE: float = 2.0 # per second
 
 var is_selected: bool = false
 var path: PackedVector2Array = []
 var path_index: int = 0
-var current_action: Dictionary = {}  # {type, tx, ty}
+var current_action: Dictionary = {} # {type, tx, ty}
 
 var _energy_accum: float = 0.0
 
@@ -75,7 +75,7 @@ func _execute_action() -> void:
 func order_move(dest_world: Vector2) -> void:
 	if world == null:
 		return
-	var p = world.get_path_to(global_position, dest_world)
+	var p = world.get_world_path(global_position, dest_world)
 	if p.size() > 0:
 		path = p
 		path_index = 0
@@ -87,7 +87,7 @@ func order_dig(tx: int, ty: int) -> void:
 	var adj = world.get_adjacent_walkable_world(tx, ty)
 	if adj.x < 0:
 		return
-	var p = world.get_path_to(global_position, adj)
+	var p = world.get_world_path(global_position, adj)
 	if p.size() > 0:
 		path = p
 		path_index = 0
@@ -98,7 +98,7 @@ func order_farm(tx: int, ty: int) -> void:
 		return
 	# Walk to the cave tile itself
 	var dest = world.map_to_local(Vector2i(tx, ty)) + Vector2(GameState.TILE_SIZE * 0.5, GameState.TILE_SIZE * 0.5)
-	var p = world.get_path_to(global_position, dest)
+	var p = world.get_world_path(global_position, dest)
 	if p.size() > 0:
 		path = p
 		path_index = 0
